@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>何汶｜个人 HTML Log</title>
+<style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+        margin: 0;
+        font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+        color: #26364a;
+        background: #f4f7fb;
+        line-height: 1.75;
+    }
+    .page-header {
+        color: #fff;
+        background: linear-gradient(135deg, #20426b 0%, #2985c5 100%);
+        padding: 54px 20px 48px;
+    }
+    .header-inner {
+        max-width: 1040px;
+        margin: 0 auto;
+    }
+    .label {
+        display: inline-block;
+        font-size: 14px;
+        padding: 5px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255,255,255,.35);
+        background: rgba(255,255,255,.12);
+    }
+    .page-header h1 {
+        margin: 14px 0 8px;
+        font-size: 40px;
+        letter-spacing: 1px;
+    }
+    .page-header p {
+        margin: 0;
+        font-size: 17px;
+        opacity: .94;
+    }
+    nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #fff;
+        border-bottom: 1px solid #e5ebf3;
+        box-shadow: 0 2px 10px rgba(22,44,72,.04);
+    }
+    nav .nav-inner {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 18px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    nav a {
+        display: inline-block;
+        padding: 13px 15px;
+        color: #31506e;
+        text-decoration: none;
+        font-weight: 600;
+    }
+    nav a:hover { color: #1678bd; background: #f2f8ff; }
+    .container {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 28px 18px 54px;
+    }
+    .profile-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 24px 28px;
+        border: 1px solid #e6edf4;
+        box-shadow: 0 7px 24px rgba(28,52,82,.055);
+        margin-bottom: 22px;
+    }
+    .profile-card h2 {
+        margin: 0 0 12px;
+        border: none;
+        padding: 0;
+    }
+    .profile-items {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+    .profile-items span {
+        background: #eef6ff;
+        color: #315784;
+        border-radius: 10px;
+        padding: 8px 14px;
+    }
+    .insert-marker {
+        display: none;
+    }
+    h2 {
+        font-size: 27px;
+        color: #183954;
+        margin: 30px 0 18px;
+        padding-left: 12px;
+        border-left: 5px solid #2e8bc8;
+    }
+    h3 {
+        margin: 26px 0 14px;
+        font-size: 22px;
+        color: #234866;
+    }
+    h4 {
+        margin: 22px 0 12px;
+        font-size: 18px;
+        color: #2b536e;
+    }
+    .intro {
+        background: #ecf5ff;
+        border-left: 5px solid #3498db;
+        padding: 16px 20px;
+        border-radius: 0 12px 12px 0;
+        margin-bottom: 16px;
+    }
+    .intro p { margin: 8px 0; }
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+    .member-card {
+        background: #fff;
+        border: 1px solid #e1e8ef;
+        border-radius: 12px;
+        padding: 14px;
+        box-shadow: 0 3px 10px rgba(0,0,0,.035);
+    }
+    .member-name {
+        color: #173b57;
+        font-weight: bold;
+        font-size: 18px;
+    }
+    .member-role {
+        color: #2178b6;
+        font-weight: 600;
+        font-size: 14px;
+        margin: 5px 0;
+    }
+    .member-desc {
+        color: #667788;
+        font-size: 13px;
+    }
+    .timeline {
+        margin: 10px 0 28px;
+    }
+    .timeline-item {
+        background: #fff;
+        border: 1px solid #e7edf3;
+        border-radius: 14px;
+        padding: 20px 22px;
+        margin: 15px 0;
+        box-shadow: 0 4px 14px rgba(20,42,66,.04);
+    }
+    .timeline-time {
+        color: #2582c5;
+        font-size: 17px;
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+    .timeline-item ul {
+        padding-left: 24px;
+    }
+    .img-box {
+        padding: 10px;
+        background: #f8fbfe;
+        border: 1px solid #e4ebf2;
+        border-radius: 12px;
+        margin: 14px 0;
+    }
+    .img-box img {
+        display: block;
+        max-width: 100%;
+        max-height: 560px;
+        margin: 0 auto;
+        border-radius: 8px;
+    }
+    .img-caption {
+        text-align: center;
+        color: #697b8c;
+        font-size: 14px;
+        margin-top: 8px;
+    }
+    .highlight {
+        color: #d47a00;
+        font-weight: bold;
+    }
+    .hardware-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin: 12px 0 22px;
+    }
+    .hardware-item {
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: #ebf5ff;
+        color: #255783;
+        border: 1px solid #d7e7f7;
+        font-size: 14px;
+    }
+    .code-placeholder {
+        background: #172336;
+        border-radius: 12px;
+        padding: 17px;
+        overflow-x: auto;
+        margin-bottom: 14px;
+    }
+    .code-placeholder pre {
+        white-space: pre-wrap;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 13px;
+        line-height: 1.56;
+    }
+    .bug-box {
+        background: #fff;
+        border: 1px solid #f0d7d7;
+        border-radius: 13px;
+        padding: 17px 19px;
+        margin: 15px 0;
+    }
+    .bug-title {
+        color: #d43e3e;
+        font-weight: bold;
+        font-size: 17px;
+        margin-bottom: 8px;
+    }
+    .solution {
+        margin-top: 9px;
+        background: #eaf9f0;
+        border-left: 4px solid #22a060;
+        border-radius: 0 9px 9px 0;
+        padding: 10px 12px;
+    }
+    a { color: #2582c5; }
+    footer {
+        text-align: center;
+        color: #728395;
+        padding: 0 18px 38px;
+        font-size: 14px;
+    }
+    @media (max-width: 820px) {
+        .page-header h1 { font-size: 31px; }
+        .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 500px) {
+        .team-grid { grid-template-columns: 1fr; }
+        .container { padding: 20px 12px 42px; }
+    }
+</style>
+</head>
+<body>
+<header class="page-header">
+    <div class="header-inner">
+        <span class="label">个人 HTML Log</span>
+        <h1>何汶 · 从代码到实物</h1>
+        <p>课程项目实践记录网页</p>
+    </div>
+</header>
+
+<nav>
+    <div class="nav-inner">
+        <a href="#home">个人主页</a>
+        <a href="#midterm">期中项目</a>
+        <a href="#final">期末综合项目</a>
+    </div>
+</nav>
+
+<div class="container" id="home">
+    <div class="profile-card">
+        <h2>个人项目记录</h2>
+        <div class="profile-items">
+            <span><strong>姓名：</strong>何汶</span>
+            <span><strong>专业：</strong>计算机科学与技术</span>
+            <span><strong>内容：</strong>课程项目设计与调试记录</span>
+        </div>
+    </div>
+
+
+    <!-- ==================== 期中项目开始 ==================== -->
+    <div id="midterm">
+        <h2>💊 中期项目：智能药箱</h2>
+
+        <h3>📋 Project Profile</h3>
+        <div class="intro">
+            <p><strong>项目名称：</strong>智能药箱</p>
+            <p><strong>组名：</strong>第21组 · 小药童团队</p>
+            <p><strong>团队成员：</strong>何汶、赵雨欣</p>
+            <p><strong>一句话产品定义：</strong>一款可定时提醒服药、按键控制药盒开关，并支持手机网页设置提醒时间的智能药箱。</p>
+            <p><strong>设计用途：</strong>面向老人、长期服药人群及容易忘记服药的用户，通过定时提醒和自动开盒功能，提高服药过程的便利性。</p>
+        </div>
+
+        <h3>📅 Design Log（设计与调试过程）</h3>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-time">阶段一：方案确定与结构制作</div>
+                <p><strong>设计思路：</strong>项目以 ESP32-S2 Mini 为主控，使用 DS3231 时钟模块提供当前时间，两个 MG90S 舵机控制药盒开关，蜂鸣器与 LED 负责提醒，并通过 WiFi 网页实现手机端设置。</p>
+                <ul>
+                    <li>完成药盒外壳的结构制作，预留舵机和电源接口位置。</li>
+                    <li>规划药盒开启方式：两个舵机联动打开盒盖，便于用户取药。</li>
+                    <li>原方案计划加入显示屏展示时间；实际联调版本暂不接显示屏，状态查看和时间设置通过手机网页完成。</li>
+                </ul>
+                <div class="img-box">
+                    <img src="midterm_product.jpg" alt="智能药箱外壳及舵机实物">
+                    <div class="img-caption">图1：智能药箱外壳与双舵机安装效果</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">阶段二：电路搭建与单模块测试</div>
+                <p><strong>主要工作：</strong>连接 ESP32-S2 Mini、RTC 模块、蜂鸣器、LED、按钮与两个舵机，并对舵机开关动作、按钮输入和时钟识别进行逐项测试。</p>
+                <div class="img-box">
+                    <img src="midterm_circuit.jpg" alt="智能药箱电路调试过程">
+                    <div class="img-caption">图2：面包板阶段的模块接线与功能调试</div>
+                </div>
+                <p><span class="highlight">遇到的问题：</span>两个舵机同时动作时电流需求较大，直接依赖开发板供电不稳定。最终使用外部 5V 为舵机供电，并与 ESP32 共地，解决舵机动作问题。</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">阶段三：定时提醒与 WiFi 网页联调</div>
+                <p><strong>主要工作：</strong>整合无显示屏版本程序，实现 RTC 定时提醒、蜂鸣器与 LED 提示、按键确认取药、手机网页修改提醒时间和手动控制药盒。</p>
+                <div class="img-box">
+                    <img src="midterm_serial.png" alt="RTC 与 WiFi 网页服务器串口测试结果">
+                    <div class="img-caption">图3：RTC 初始化与 WiFi 网页服务器启动成功的串口结果</div>
+                </div>
+                <p><span class="highlight">验证结果：</span>串口显示 <code>RTC init OK.</code>，并成功建立 <code>MedicineBox_Test</code> 热点及网页地址 <code>192.168.4.1</code>，说明定时与手机端控制功能能够运行。</p>
+            </div>
+        </div>
+
+        <h3>🛠️ Tech Stack &amp; Code</h3>
+        <h4>硬件清单（BOM）</h4>
+        <div class="hardware-list">
+            <span class="hardware-item">ESP32-S2 Mini ×1</span>
+            <span class="hardware-item">DS3231 RTC 时钟模块 ×1</span>
+            <span class="hardware-item">MG90S 舵机 ×2</span>
+            <span class="hardware-item">蜂鸣器 ×1</span>
+            <span class="hardware-item">LED 指示灯 ×1</span>
+            <span class="hardware-item">轻触按钮 ×2</span>
+            <span class="hardware-item">外部 5V 舵机供电 ×1</span>
+            <span class="hardware-item">3D 打印药箱外壳 ×1</span>
+            <span class="hardware-item">面包板及杜邦线 若干</span>
+        </div>
+
+        <h4>最终演示功能</h4>
+        <ul>
+            <li>RTC 到达预设时间后，蜂鸣器响起并由 LED 提示。</li>
+            <li>提醒状态下按药盒按钮，可停止蜂鸣器并驱动双舵机打开药盒。</li>
+            <li>非提醒状态下，按药盒按钮可手动打开或关闭药盒。</li>
+            <li>手机连接 ESP32 热点后，可通过网页设置提醒时间、写入 RTC 当前时间及控制药盒。</li>
+            <li>最终测试程序采用无 OLED 版本，避免显示屏适配问题影响核心功能演示。</li>
+        </ul>
+
+        <h4>核心代码片段（无显示屏版本）</h4>
+        <div class="code-placeholder">
+            <pre style="margin:0; color:#f8f8f2;">void checkReminderTime() {
+  if (!rtcOK || settingMode || alarmActive) return;
+
+  DateTime now = rtc.now();
+  int today = dateKey(now);
+
+  for (int i = 0; i &lt; 3; i++) {
+    if (reminders[i].enabled &amp;&amp;
+        now.hour() == reminders[i].hour &amp;&amp;
+        now.minute() == reminders[i].minute &amp;&amp;
+        lastTriggerDate[i] != today) {
+      lastTriggerDate[i] = today;
+      startAlarm(i);
+      break;
+    }
+  }
+}
+
+void handleServoButton() {
+  if (settingMode) {
+    increaseCurrentSetting();
+  } else if (alarmActive) {
+    stopAlarm();
+    openBox();
+  } else {
+    toggleBox();
+  }
+}</pre>
+        </div>
+        <p>代码说明：系统持续读取 RTC 当前时间并与提醒时间进行比较；当时间到达时启动提醒。按钮在不同状态下执行不同操作：普通状态用于开关药盒，提醒状态用于停止蜂鸣器并打开药盒，设置状态用于修改提醒时间。</p>
+
+        <h3>🐛 Reflections（调试反思）</h3>
+        <div class="bug-box">
+            <div class="bug-title">🔴 Bug #1：两个舵机使用外部电源后无法动作</div>
+            <p><strong>现象：</strong>单独使用开发板供电时舵机能够动作，改用外部 5V 后舵机一开始没有反应。</p>
+            <p><strong>原因：</strong>舵机外部供电与 ESP32 控制信号必须使用共同的地线参考。</p>
+            <div class="solution"><strong>✅ 解决方案：</strong>将外部 5V 电源负极与 ESP32 GND 共地，并先单独测试舵机，再连接两个舵机完成联动开合。</div>
+        </div>
+
+        <div class="bug-box">
+            <div class="bug-title">🔴 Bug #2：RTC 初期无法识别</div>
+            <p><strong>现象：</strong>网页显示 <code>RTC not ready</code>，无法写入当前时间。</p>
+            <p><strong>排查过程：</strong>利用 I2C 扫描程序检测 DS3231，确认是否能读取到地址 <code>0x68</code>，并重新检查 SDA、SCL 和供电连接。</p>
+            <div class="solution"><strong>✅ 解决方案：</strong>完成接线排查后，串口成功显示 <code>RTC init OK.</code>，定时提醒逻辑恢复正常。</div>
+        </div>
+
+        <div class="bug-box">
+            <div class="bug-title">🔴 Bug #3：显示屏适配影响整体联调</div>
+            <p><strong>现象：</strong>原计划使用显示屏显示时间，但在模块识别和后续彩屏驱动适配过程中未能稳定显示。</p>
+            <div class="solution"><strong>✅ 解决方案：</strong>最终演示版本先去除屏幕依赖，保留 RTC、蜂鸣器、按钮、舵机和 WiFi 网页控制等核心功能，由手机网页承担时间设置与状态查看。</div>
+        </div>
+
+        <h3>📊 项目总结</h3>
+        <ul>
+            <li><strong>实现功能：</strong>定时服药提醒、双舵机开关药盒、按键确认、WiFi 网页修改提醒时间和 RTC 时间设置。</li>
+            <li><strong>技术融合：</strong>将 ESP32 控制、RTC 时钟、机械执行机构、网页交互和 3D 打印结构相结合。</li>
+            <li><strong>后续优化：</strong>进一步完善盒体结构与线路固定，并在驱动适配成功后重新加入显示屏功能。</li>
+            <li><strong>项目收获：</strong>通过逐模块排查和联调，理解了外部供电共地、I2C 通信、按键状态控制和网页交互在嵌入式项目中的实际应用。</li>
+        </ul>
+    </div>
+    <!-- ==================== 期中项目结束 ==================== -->
+
+    <!-- ==================== 期末项目开始：以下内容保留队友原稿，仅已修改标题及“何汶”姓名 ==================== -->
+    <div id="final">
+ <!-- ==================== 期末项目板块 ==================== -->
+    <h2>🎯 期末综合项目：带风扇自动散热电脑支架</h2>
+
+    <h3>📋 Project Profile</h3>
+    <div class="intro">
+        <p><strong>项目名称：</strong>带风扇自动散热电脑支架</p>
+        <p><strong>一句话产品定义：</strong>一款可通过按键切换手动/自动模式，支持多档位调速和温度触发控制的智能电脑散热支架。</p>
+    </div>
+
+    <h4>👥 团队成员与分工</h4>
+    <div class="team-grid">
+        <div class="member-card">
+            <div class="member-name">蹇佳</div>
+            <div class="member-role">🎯 项目协调 & 集成负责人 & 文档网页编写</div>
+            <div class="member-desc">负责整体进度把控、模块集成、文档整理与学习日志编写</div>
+        </div>
+        <div class="member-card">
+            <div class="member-name">粟蜒辝</div>
+            <div class="member-role">🖨️ 3D打印支架设计</div>
+            <div class="member-desc">设计并打印风扇外壳、传感器支架等结构件</div>
+        </div>
+        <div class="member-card">
+            <div class="member-name">赵雨欣</div>
+            <div class="member-role">🔧 焊接 & 电路硬件设计与连接</div>
+            <div class="member-desc">负责电路板焊接、元件布局与硬件调试</div>
+        </div>
+        <div class="member-card">
+            <div class="member-name">何汶</div>
+            <div class="member-role">💻 Arduino代码编写</div>
+            <div class="member-desc">负责嵌入式程序逻辑、传感器读取与电机控制</div>
+        </div>
+    </div>
+
+    <h3>📅 Design Log（设计时间轴）</h3>
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <div class="timeline-time">📆 周六 上午 9:00 - 12:00</div>
+            <p><strong>方案确定与分工</strong></p>
+            <ul>
+                <li>讨论确定项目功能：支持手动/自动模式切换，手动模式下按键控制4档（停止+1/2/3档），自动模式下温度控制开关</li>
+                <li>明确分工，确定硬件选型：UNO R3、温度传感器DS18B20、电机驱动模块L298N</li>
+                <li>粟蜒辝开始设计风扇外壳3D模型</li>
+            </ul>
+            <div class="img-box">
+                <img src="qimo3d.jpg" alt="风扇3D设计图纸">
+                <div class="img-caption">📐 图1：风扇外壳3D设计图纸（SolidWorks建模）</div>
+            </div>
+            <p><span class="highlight">❌ 失败尝试：</span>第一版3D设计的进风口太小，导致风扇风量不足。后续增大了进风口面积并优化了风道结构。</p>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">📆 周六 下午 14:00 - 18:00</div>
+            <p><strong>硬件搭建与初步调试</strong></p>
+            <ul>
+                <li>赵雨欣完成电路焊接与连接，采用独立电源为电机驱动供电</li>
+                <li>何汶编写基础代码：实现按键读取、PWM控制风扇转速</li>
+                <li>第一次上电测试，发现电机启动瞬间UNO重启</li>
+            </ul>
+            <div class="img-box">
+                <img src="dianlu.jpg" alt="风扇电路连接图">
+                <div class="img-caption">🔌 图2：温控风扇电路连接实拍图（UNO R3 + L298N + 温度传感器）</div>
+            </div>
+            <p><span class="highlight">⚠️ 遇到的问题：</span>电机驱动模块和UNO共用电源导致电压不稳，UNO频繁重启。</p>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">📆 周日 早晨 9:00 - 12:00</div>
+            <p><strong>迭代优化与最终整合</strong></p>
+            <ul>
+                <li>解决电源问题：为电机驱动单独供电，UNO与驱动模块只共地</li>
+                <li>解决温度传感器读数抖动：增加滤波电容 + 软件移动平均滤波</li>
+                <li>完善模式切换逻辑：长按按键2秒切换手动/自动模式，自动模式下LED指示灯点亮</li>
+                <li>完成所有功能测试，组装最终成品</li>
+            </ul>
+            <p><span class="highlight">✅ 成功解决：</span>通过独立供电 + 硬件滤波 + 软件滤波三重手段，彻底解决了所有问题。</p>
+        </div>
+    </div>
+
+    <h3>🛠️ Tech Stack & Code</h3>
+    <h4>硬件清单（BOM）</h4>
+    <div class="hardware-list">
+        <span class="hardware-item">Arduino UNO R3 ×1</span>
+        <span class="hardware-item">扩展板（Sensor Shield）×1</span>
+        <span class="hardware-item">温度传感器（DS18B20/热敏电阻）×1</span>
+        <span class="hardware-item">电机驱动模块（L298N/L9110）×1</span>
+        <span class="hardware-item">小马达风扇 ×1</span>
+        <span class="hardware-item">按键 ×2</span>
+        <span class="hardware-item">LED模块 ×1</span>
+        <span class="hardware-item">杜邦线 若干</span>
+        <span class="hardware-item">电阻（10kΩ）×2</span>
+        <span class="hardware-item">面包板 ×1</span>
+        <span class="hardware-item">电解电容（100μF）×1</span>
+    </div>
+
+    <h4>核心代码片段</h4>
+    <div class="code-placeholder">
+        <pre style="margin:0; color:#f8f8f2;">
+/*
+ * 手动/自动温控风扇系统
+ * 功能：
+ * - 按键1：手动模式下切换档位（停止 → 1档 → 2档 → 3档 → 停止）
+ * - 按键2：切换手动/自动模式
+ * - 自动模式：温度 > 阈值（如28℃）时风扇开启，温度 ≤ 阈值时关闭
+ * - 自动模式下LED点亮作为模式指示
+ */
+
+#include &lt;Arduino.h&gt;
+
+// 引脚定义
+#define FAN_PIN     9    // PWM控制风扇
+#define LED_PIN     13   // 自动模式指示灯
+#define BTN_MODE    2    // 模式切换按键
+#define BTN_SPEED   3    // 档位控制按键
+#define TEMP_PIN    A0   // 温度传感器
+
+// 全局变量
+int mode = 0;           // 0=手动, 1=自动
+int speedLevel = 0;     // 0=停止, 1=1档, 2=2档, 3=3档
+int speedValues[] = {0, 85, 170, 255};  // PWM对应值
+float thresholdTemp = 28.0;  // 自动模式阈值(℃)
+
+// 移动平均滤波
+float tempBuffer[10];
+int tempIndex = 0;
+
+void setup() {
+    pinMode(FAN_PIN, OUTPUT);
+    pinMode(LED_PIN, OUTPUT);
+    pinMode(BTN_MODE, INPUT_PULLUP);
+    pinMode(BTN_SPEED, INPUT_PULLUP);
+    
+    // 初始化温度缓冲区
+    for (int i = 0; i < 10; i++) {
+        tempBuffer[i] = readTemperatureRaw();
+    }
+    
+    Serial.begin(9600);
+}
+
+void loop() {
+    // 1. 读取按键（带消抖）
+    if (digitalRead(BTN_MODE) == LOW) {
+        delay(50);
+        if (digitalRead(BTN_MODE) == LOW) {
+            mode = !mode;
+            while(digitalRead(BTN_MODE) == LOW);
+        }
+    }
+    
+    if (digitalRead(BTN_SPEED) == LOW) {
+        delay(50);
+        if (digitalRead(BTN_SPEED) == LOW) {
+            if (mode == 0) {
+                speedLevel = (speedLevel + 1) % 4;
+            }
+            while(digitalRead(BTN_SPEED) == LOW);
+        }
+    }
+    
+    // 2. 读取温度（移动平均滤波）
+    float temp = readTemperatureFiltered();
+    
+    // 3. 根据模式控制风扇
+    if (mode == 0) {  
+        analogWrite(FAN_PIN, speedValues[speedLevel]);
+        digitalWrite(LED_PIN, LOW);
+        Serial.print("手动模式 - 档位:");
+        Serial.println(speedLevel);
+    } else {  
+        digitalWrite(LED_PIN, HIGH);
+        if (temp >
+ thresholdTemp) {
+            analogWrite(FAN_PIN, 255);
+            Serial.println("自动模式 - 风扇开启");
+        } else {
+            analogWrite(FAN_PIN, 0);
+            Serial.println("自动模式 - 风扇关闭");
+        }
+    }
+    
+    Serial.print("当前温度: ");
+    Serial.println(temp);
+    
+    delay(200);
+}
+
+float readTemperatureRaw() {
+    int raw = analogRead(TEMP_PIN);
+    float voltage = raw * 5.0 / 1023.0;
+    float tempC = (voltage - 0.5) * 100.0;
+    return tempC;
+}
+
+float readTemperatureFiltered() {
+    tempBuffer[tempIndex] = readTemperatureRaw();
+    tempIndex = (tempIndex + 1) % 10;
+    
+    float sum = 0;
+    for (int i = 0; i < 10; i++) {
+        sum += tempBuffer[i];
+    }
+    return sum / 10.0;
+}
+        </pre>
+    </div>
+    <p>📎 完整代码仓库：<a href="#" style="color:#3498db;">（待补充GitHub/Gitee链接）</a></p>
+
+    <h3>🐛 Reflections（遇到的Bug与解决过程）</h3>
+
+    <div class="bug-box">
+        <div class="bug-title">🔴 Bug #1：Arduino UNO反复重启</div>
+        <p><strong>现象：</strong>电机启动瞬间，UNO开发板自动重启，风扇断断续续工作。</p>
+        <p><strong>排查过程：</strong>用万用表测量发现，电机启动时UNO的5V电压瞬间掉到3.8V以下，导致电压不足复位。</p>
+        <p><strong>原因：</strong>电机驱动模块和UNO共用了同一个USB供电，电机启动时大电流拉低了电压。</p>
+        <div class="solution">
+            <strong>✅ 解决方案：</strong>
+为电机驱动模块单独供电（使用电池或独立电源），UNO和电机驱动只共地不共VCC。问题彻底解决！
+        </div>
+    </div>
+
+    <div class="bug-box">
+        <div class="bug-title">🔴 Bug #2：温度传感器读数剧烈跳动</div>
+        <p><strong>现象：</strong>自动模式下，温度读数在25℃~32℃之间随机跳动，风扇频繁启停。</p>
+        <p><strong>排查过程：</strong>用示波器观察传感器输出引脚，发现有很多高频噪声，怀疑是电机PWM信号干扰。</p>
+        <p><strong>原因：</strong>PWM驱动电机时产生电磁干扰，耦合到温度传感器的模拟信号线上。</p>
+        <div class="solution">
+            <strong>✅ 解决方案：</strong>
+①在传感器VCC和GND之间并联一个100μF电解电容滤波；②在代码中加入移动平均滤波算法，取10次读数的平均值。双管齐下后，读数稳定在±0.3℃以内。
+        </div>
+    </div>
+
+    <div class="bug-box">
+        <div class="bug-title">🔴 Bug #3：按键响应不灵敏，有时一次变多档</div>
+        <p><strong>现象：</strong>按一下按键，档位有时跳1档，有时跳2档，出现“连跳”现象。</p>
+        <p><strong>原因：</strong>按键按下时存在“抖动”，未被正确消抖处理。</p>
+        <div class="solution">
+            <strong>✅ 解决方案：</strong>
+在按键检测代码中加入50ms的延迟消抖，并增加“等待释放”逻辑。修改后按键响应精确，不会连跳。
+        </div>
+    </div>
+
+    <h3>📊 项目总结</h3>
+    <ul>
+        <li><strong>实现功能：</strong>✅ 手动模式按键控制4档位 | ✅ 自动模式温度控制开关 | ✅ 按键切换模式 | ✅ 自动模式LED指示</li>
+        <li><strong>待优化：</strong>可增加LCD显示屏显示实时温度和档位；可增加蓝牙模块实现手机控制</li>
+        <li><strong>项目收获：</strong>通过这个完整项目，团队四人协作配合，掌握了从需求分析→硬件选型→电路焊接→代码编写→调试优化的完整嵌入式开发流程，积累了解决实际工程问题的经验。</li>
+    </ul>
+
+    <!-- ==================== 期末项目板块结束 ==================== -->
+
+    <h2>📌 学习收获</h2>
+    <ul>
+        <li>掌握了从软件设计到硬件制作的全流程技能，覆盖建模、打印、焊接、电路、嵌入式、激光切割多个方向。</li>
+        <li>能够独立完成从创意构思到实体成品的完整项目实践，动手能力与工程思维得到显著提升。</li>
+        <li>通过小组协作项目，学会分工配合，综合运用所学知识完成成品开发。</li>
+        <li>通过以校庆为主题的系列实践，将课程内容与学校特色结合，实现了更有意义的创作。</li>
+    </ul>
+
+    </div>
+</div>
+<footer>何汶 · 个人 HTML Log</footer>
+</body>
+</html>
